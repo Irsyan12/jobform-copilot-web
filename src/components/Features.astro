@@ -1,5 +1,15 @@
 ---
+// Each card replays what the extension really does. The markup is the resting
+// frame, which is also what shows without JS or with reduced motion.
 import T from './T.astro';
+
+const rows = [
+  { key: 'full_name', source: 'profile', on: true },
+  { key: 'email', source: 'profile', on: true },
+  { key: 'cover_letter', source: 'ai', on: true },
+  { key: 'expected_salary', source: 'ai', on: false },
+];
+const blocked = ['youtube.com', 'tokopedia.com', 'instagram.com', 'netflix.com', 'canva.com', 'shopee.co.id'];
 ---
 <section class="section wrap" id="features">
   <h2><T en="You stay in charge of every answer." id="Setiap jawaban tetap kamu yang pegang." /></h2>
@@ -8,39 +18,301 @@ import T from './T.astro';
     <article class="feature span-7">
       <h3><T en="Choose what gets filled" id="Pilih yang mau diisi" /></h3>
       <p><T en="Open the popup and every field on the page is listed. Untick any of them, and add a line of context when this application needs a different angle." id="Buka popup dan semua kolom di halaman langsung terdaftar. Hilangkan centang yang tidak perlu, dan tambahkan konteks kalau lamaran ini butuh sudut berbeda." /></p>
-      <div class="mock mono" aria-hidden="true">
-        <div><span class="box on"></span>full_name<em>profile</em></div>
-        <div><span class="box on"></span>cover_letter<em class="accent">AI</em></div>
-        <div class="off"><span class="box"></span>expected_salary<em>—</em></div>
-        <div class="mock-input"><T en="“applying as a team lead”" id="“melamar sebagai team lead”" /></div>
+      <div class="mock stage mono" data-scene="popup" aria-hidden="true">
+        <div class="meter">{rows.filter((r) => r.on).map(() => <i />)}</div>
+        <ul class="mp-list">
+          {rows.map((r) => (
+            <li class:list={{ off: !r.on }} data-source={r.source}>
+              <span class:list={['box', { on: r.on }]}></span>
+              <span>{r.key}</span>
+              <em data-state={r.source}>
+                {r.source === 'ai' ? 'AI' : <T en="profile" id="profil" />}
+              </em>
+            </li>
+          ))}
+        </ul>
+        <div class="mp-foot">
+          <div class="mock-input">
+            <span data-typed data-en="applying as a team lead" data-id="melamar sebagai team lead"><T en="applying as a team lead" id="melamar sebagai team lead" /></span>
+          </div>
+          <span class="mp-btn" data-button><T en="Fill" id="Isi" /> <span data-total>3</span></span>
+        </div>
+        <svg class="cursor" data-cursor viewBox="0 0 16 20"><path d="M1 1v15l4-3.5 2.6 6 3-1.3-2.6-5.8h5.4z" /></svg>
       </div>
     </article>
 
     <article class="feature span-5">
       <h3><T en="Or just one field" id="Atau satu kolom saja" /></h3>
       <p><T en="Click into any input and a small square appears. Hover it to fill only that box." id="Klik kolom mana saja dan muncul kotak kecil. Arahkan kursor untuk mengisi kolom itu saja." /></p>
-      <div class="mock" aria-hidden="true">
-        <div class="mock-field"><i></i></div>
-        <div class="mock-pill">
-          <span><T en="Extra context…" id="Konteks tambahan…" /></span><b><T en="Fill" id="Isi" /></b>
+      <div class="mock stage" data-scene="inline" aria-hidden="true">
+        <span class="il-label"><T en="Why this role?" id="Kenapa posisi ini?" /></span>
+        <div class="il-field" data-field>
+          <span data-typed data-en="I enjoy turning messy data into decisions a team can act on." data-id="Saya suka mengubah data berantakan jadi keputusan yang bisa dijalankan tim."></span>
+          <div class="il-widget open" data-widget>
+            <i class="il-dot"></i>
+            <div class="il-body">
+              <span class="il-ctx"><T en="Extra context…" id="Konteks tambahan…" /></span>
+              <b data-button><T en="Fill" id="Isi" /></b>
+              <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </div>
+            <div class="il-status" data-status></div>
+          </div>
         </div>
+        <svg class="cursor" data-cursor viewBox="0 0 16 20"><path d="M1 1v15l4-3.5 2.6 6 3-1.3-2.6-5.8h5.4z" /></svg>
       </div>
     </article>
 
     <article class="feature span-5">
       <h3><T en="Backup providers" id="Penyedia cadangan" /></h3>
       <p><T en="Add more than one key. If your main provider hits a limit or fails, the next one takes over." id="Isi lebih dari satu key. Kalau penyedia utama kena limit atau gagal, yang berikutnya mengambil alih." /></p>
-      <div class="mock chain mono" aria-hidden="true">
-        <span class="main">Groq</span><span>Gemini</span><span>OpenAI</span>
+      <div class="mock stage mono" data-scene="providers" aria-hidden="true">
+        <div class="chain">
+          <span data-state="failed">Groq</span><b>→</b><span data-state="done">Gemini</span><b>→</b><span>OpenAI</span>
+        </div>
+        <p class="chain-log" data-log><T en="Groq hit a limit. Gemini answered." id="Groq kena limit. Gemini yang menjawab." /></p>
       </div>
     </article>
 
     <article class="feature span-7">
       <h3><T en="Stays out of the way" id="Tidak mengganggu" /></h3>
       <p><T en="Shopping, video, and social sites are blocked by default so the button never shows up there. Edit the list however you like." id="Situs belanja, video, dan media sosial diblokir sejak awal supaya tombolnya tidak muncul di sana. Daftarnya bisa kamu ubah sesukamu." /></p>
-      <div class="mock domains mono" aria-hidden="true">
-        <span>youtube.com</span><span>tokopedia.com</span><span>instagram.com</span><span>netflix.com</span><span>canva.com</span><span>shopee.co.id</span>
+      <div class="mock stage mono" data-scene="sites" aria-hidden="true">
+        <div class="site">
+          <div class="site-bar">
+            <span data-host>youtube.com</span>
+            <em data-verdict data-state="skipped"><T en="button hidden" id="tombol disembunyikan" /></em>
+          </div>
+          <div class="site-field"><i data-square></i></div>
+        </div>
+        <div class="domains">
+          {blocked.map((d) => <span class:list={{ hit: d === 'youtube.com' }} data-domain={d}>{d}</span>)}
+        </div>
       </div>
     </article>
   </div>
 </section>
+
+<script>
+  type Pause = (ms: number) => Promise<void>;
+  type Scene = (root: HTMLElement, pause: Pause) => Promise<void>;
+
+  const all = <E extends Element = HTMLElement>(root: Element, selector: string) =>
+    [...root.querySelectorAll<E & HTMLElement>(selector)];
+  const one = (root: Element, selector: string) => root.querySelector<HTMLElement>(selector)!;
+  const bi = (en: string, id: string) =>
+    `<span class="l-en">${en}</span><span class="l-id" lang="id">${id}</span>`;
+
+  async function type(el: HTMLElement, pause: Pause, speed = 28) {
+    const text = (document.documentElement.dataset.lang === 'id' ? el.dataset.id : el.dataset.en)!;
+    for (let i = 2; i < text.length + 2; i += 2) {
+      el.textContent = text.slice(0, i);
+      await pause(speed);
+    }
+  }
+
+  function pointer(root: HTMLElement) {
+    const cursor = root.querySelector<SVGElement>('[data-cursor]')!;
+    return {
+      to(target: Element, x = 0.5, y = 0.5) {
+        const from = root.getBoundingClientRect();
+        const box = target.getBoundingClientRect();
+        cursor.style.opacity = '1';
+        cursor.style.translate = `${box.left - from.left + box.width * x}px ${box.top - from.top + box.height * y}px`;
+      },
+      async click(pause: Pause) {
+        cursor.classList.add('down');
+        await pause(140);
+        cursor.classList.remove('down');
+      },
+      hide: () => (cursor.style.opacity = '0'),
+    };
+  }
+
+  // The popup: untick a field, add context, fill the rest.
+  const popup: Scene = async (root, pause) => {
+    const mouse = pointer(root);
+    const meter = one(root, '.meter');
+    const rows = all(root, '.mp-list li');
+    const button = one(root, '[data-button]');
+    const total = one(root, '[data-total]');
+    const typed = one(root, '[data-typed]');
+
+    const tag = (row: HTMLElement, state: string) => {
+      const em = one(row, 'em');
+      em.dataset.state = state;
+      em.innerHTML = {
+        profile: bi('profile', 'profil'),
+        ai: 'AI',
+        queued: bi('writing…', 'ditulis…'),
+        done: bi('filled', 'terisi'),
+      }[state]!;
+    };
+    const tick = (row: HTMLElement, on: boolean) => {
+      row.classList.toggle('off', !on);
+      one(row, '.box').classList.toggle('on', on);
+      const count = rows.filter((r) => !r.classList.contains('off')).length;
+      total.textContent = String(count);
+      meter.innerHTML = '<i></i>'.repeat(count);
+    };
+
+    rows.forEach((row) => { tag(row, row.dataset.source!); tick(row, true); });
+    typed.textContent = '';
+    await pause(900);
+
+    const skip = rows[rows.length - 1];
+    mouse.to(one(skip, '.box'));
+    await pause(700);
+    await mouse.click(pause);
+    tick(skip, false);
+    await pause(500);
+
+    mouse.to(typed.parentElement!, 0.2);
+    await pause(700);
+    await mouse.click(pause);
+    await type(typed, pause);
+    await pause(300);
+
+    mouse.to(button);
+    await pause(700);
+    await mouse.click(pause);
+
+    const chosen = rows.filter((r) => !r.classList.contains('off'));
+    const segments = all(meter, 'i');
+    for (const [i, row] of chosen.entries()) {
+      if (row.dataset.source !== 'profile') continue;
+      await pause(220);
+      tag(row, 'done');
+      segments[i].className = 'on';
+    }
+    const waiting = [...chosen.entries()].filter(([, row]) => row.dataset.source === 'ai');
+    waiting.forEach(([i, row]) => { tag(row, 'queued'); segments[i].className = 'busy'; });
+    await pause(1400);
+    waiting.forEach(([i, row]) => { tag(row, 'done'); segments[i].className = 'on'; });
+    mouse.hide();
+    await pause(2600);
+  };
+
+  // The inline button: focus a field, hover the square, fill just that one.
+  const inline: Scene = async (root, pause) => {
+    const mouse = pointer(root);
+    const field = one(root, '[data-field]');
+    const widget = one(root, '[data-widget]');
+    const status = one(root, '[data-status]');
+    const typed = one(root, '[data-typed]');
+    const show = (state: string, en: string, id: string) => {
+      widget.className = 'il-widget busy';
+      widget.dataset.state = state;
+      status.innerHTML = bi(en, id);
+    };
+
+    field.className = 'il-field';
+    widget.className = 'il-widget hidden';
+    delete widget.dataset.state;
+    typed.textContent = '';
+    await pause(900);
+
+    mouse.to(field, 0.35, 0.6);
+    await pause(700);
+    await mouse.click(pause);
+    field.classList.add('focus');
+    widget.className = 'il-widget';
+    await pause(800);
+
+    mouse.to(widget);
+    await pause(700);
+    widget.classList.add('open');
+    await pause(700);
+
+    mouse.to(one(widget, '[data-button]'));
+    await pause(600);
+    await mouse.click(pause);
+    show('thinking', 'Writing…', 'Menulis…');
+    mouse.hide();
+    await pause(1300);
+
+    field.classList.add('filled');
+    await type(typed, pause, 16);
+    show('filled', 'Filled', 'Terisi');
+    await pause(1600);
+    widget.className = 'il-widget hidden';
+    await pause(2000);
+  };
+
+  // Fallback: the main provider fails, the next one takes over.
+  const providers: Scene = async (root, pause) => {
+    const nodes = all(root, '.chain span');
+    const log = one(root, '[data-log]');
+    const set = (i: number, state: string) => (nodes[i].dataset.state = state);
+
+    nodes.forEach((_, i) => set(i, ''));
+    log.innerHTML = bi('4 fields to answer', '4 kolom perlu dijawab');
+    await pause(900);
+    set(0, 'busy');
+    log.innerHTML = bi('Asking Groq…', 'Bertanya ke Groq…');
+    await pause(1300);
+    set(0, 'failed');
+    log.innerHTML = bi('Groq hit a limit.', 'Groq kena limit.');
+    await pause(900);
+    set(1, 'busy');
+    log.innerHTML = bi('Trying Gemini…', 'Mencoba Gemini…');
+    await pause(1300);
+    set(1, 'done');
+    log.innerHTML = bi('Groq hit a limit. Gemini answered.', 'Groq kena limit. Gemini yang menjawab.');
+    await pause(2800);
+  };
+
+  // Blocklist: the square shows up on a job site and nowhere on blocked ones.
+  const sites: Scene = async (root, pause) => {
+    const host = one(root, '[data-host]');
+    const verdict = one(root, '[data-verdict]');
+    const square = one(root, '[data-square]');
+    const chips = all(root, '[data-domain]');
+
+    const visit = async (domain: string) => {
+      const chip = chips.find((c) => c.dataset.domain === domain);
+      host.textContent = domain;
+      chips.forEach((c) => c.classList.toggle('hit', c === chip));
+      square.classList.toggle('hidden', !!chip);
+      verdict.dataset.state = chip ? 'skipped' : 'done';
+      verdict.innerHTML = chip
+        ? bi('button hidden', 'tombol disembunyikan')
+        : bi('button ready', 'tombol siap');
+      await pause(1700);
+    };
+
+    for (const domain of ['careers.example.com', 'youtube.com', 'jobs.example.org', 'tokopedia.com']) {
+      await visit(domain);
+    }
+  };
+
+  const scenes: Record<string, Scene> = { popup, inline, providers, sites };
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-scene]').forEach((root) => {
+      let visible = false;
+      let wake = () => {};
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) wake();
+        },
+        { threshold: 0.35 },
+      ).observe(root);
+
+      // Scenes only advance while their card is on screen.
+      const untilVisible = async () => {
+        while (!visible) await new Promise<void>((resolve) => (wake = resolve));
+      };
+      const pause: Pause = async (ms) => {
+        await new Promise((resolve) => setTimeout(resolve, ms));
+        await untilVisible();
+      };
+
+      (async () => {
+        await untilVisible();
+        for (;;) await scenes[root.dataset.scene!](root, pause);
+      })();
+    });
+  }
+</script>
