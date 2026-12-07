@@ -1,16 +1,38 @@
 ---
+import T from './T.astro';
+import InstallButton from './InstallButton.astro';
 ---
-<nav class="sticky top-0 z-50 flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-border-glass shadow-none">
-  <div class="flex items-center gap-xs">
-    <img alt="JobForm Copilot Logo" class="h-8 w-auto" src="/assets/jobform-icon1.png" />
-    <span class="font-headline-sm text-headline-sm font-black text-on-surface tracking-tight">JobForm Copilot</span>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="logo-tile"><img src="/assets/jobform-icon1.png" alt="" width="20" height="20" /></span>
+      JobForm Copilot
+    </a>
+    <nav class="nav-links">
+      <a href="#how-it-works"><T en="How it works" id="Cara kerja" /></a>
+      <a href="#features"><T en="Features" id="Fitur" /></a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy-policy"><T en="Privacy" id="Privasi" /></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="id">ID</button>
+    </div>
+    <InstallButton small />
   </div>
-  <div class="hidden md:flex items-center gap-md">
-    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#how-it-works">How It Works</a>
-    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#privacy-policy">Privacy Policy</a>
-  </div>
-  <button class="bg-primary-container text-white px-6 py-2 rounded-full font-label-md text-label-md transition-all duration-200 active:scale-95 glow-hover flex items-center gap-2">
-    <a href="https://chromewebstore.google.com/detail/lpgomolfolpjchmhldbdfiaelppeblmj?utm_source=web" target="_blank" class="install-text">Install Extension</a>
-    <span class="material-symbols-outlined text-[18px]">download</span>
-  </button>
-</nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
+  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === root.dataset.lang)));
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      root.dataset.lang = root.lang = button.dataset.setLang!;
+      try { localStorage.setItem('lang', root.lang); } catch (e) {}
+      sync();
+      document.dispatchEvent(new CustomEvent('langchange'));
+    }),
+  );
+  sync();
+</script>

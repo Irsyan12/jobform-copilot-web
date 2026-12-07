@@ -1,40 +1,53 @@
 ---
+import T from './T.astro';
+
+const setup = [
+  {
+    en: ['Add your AI key', 'Gemini, Groq, OpenAI, Claude, OpenRouter, or a local server such as Ollama.'],
+    id: ['Isi API key', 'Gemini, Groq, OpenAI, Claude, OpenRouter, atau server lokal seperti Ollama.'],
+  },
+  {
+    en: ['Drop in your CV', 'The AI turns the PDF into a profile. You check it and save.'],
+    id: ['Masukkan CV', 'AI mengubah PDF jadi profil. Kamu cek, lalu simpan.'],
+  },
+  {
+    en: ['Open a form and press Fill', 'Filled fields get a blue outline so you can review them before sending.'],
+    id: ['Buka formulir, tekan Isi', 'Kolom terisi diberi garis biru supaya bisa dicek sebelum dikirim.'],
+  },
+];
 ---
-<section class="w-full max-w-container-max mx-auto px-gutter py-section" id="how-it-works">
-  <div class="text-center mb-16">
-    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">How It Works</h2>
-    <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
-      A seamless workflow designed to integrate AI directly into your recruitment process without compromising privacy.
-    </p>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-10">
-    <!-- Step 1 -->
-    <div class="relative p-8 rounded-2xl bg-surface/50 backdrop-blur-xl border border-border-glass hover:bg-surface-container hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(79,70,229,0.3)] hover:border-primary/40 transition-all duration-300 group mt-4 lg:mt-0">
-      <div class="absolute -top-5 -left-5 w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center font-headline-sm text-headline-sm text-on-surface shadow-xl border border-border-glass group-hover:bg-primary-container group-hover:text-white group-hover:border-primary-container transition-colors duration-300 transform -rotate-3 group-hover:rotate-0">1</div>
-      <span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform duration-300">vpn_key</span>
-      <h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Set API Key</h3>
-      <p class="font-body-md text-body-md text-on-surface-variant">Bring your own OpenAI or Anthropic API key. We store it securely in your local browser storage.</p>
+<section class="section wrap" id="how-it-works">
+  <h2><T en="Set up once. Then it's one button." id="Atur sekali. Sisanya satu tombol." /></h2>
+
+  <ol class="setup">
+    {setup.map((step, i) => (
+      <li>
+        <span class="mono num">0{i + 1}</span>
+        <h3><T en={step.en[0]} id={step.id[0]} /></h3>
+        <p><T en={step.en[1]} id={step.id[1]} /></p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="lanes">
+    <div class="lane">
+      <p class="lane-tag mono"><T en="Pass 1 · instant, no AI" id="Tahap 1 · instan, tanpa AI" /></p>
+      <h3><T en="The boring fields" id="Kolom yang itu-itu saja" /></h3>
+      <p><T en="Matched straight from your saved profile, without calling any AI." id="Dicocokkan langsung dari profil tersimpan, tanpa memanggil AI." /></p>
+      <ul class="chips mono">
+        <li><T en="name" id="nama" /></li><li>email</li><li><T en="phone" id="telepon" /></li><li><T en="city" id="kota" /></li>
+        <li>LinkedIn</li><li>GitHub</li><li><T en="portfolio" id="portofolio" /></li>
+        <li><T en="latest job" id="kerja terakhir" /></li><li><T en="education" id="pendidikan" /></li>
+      </ul>
     </div>
-    <!-- Step 2 -->
-    <div class="relative p-8 rounded-2xl bg-surface/50 backdrop-blur-xl border border-border-glass hover:bg-surface-container hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(79,70,229,0.3)] hover:border-primary/40 transition-all duration-300 group mt-4 lg:mt-0">
-      <div class="absolute -top-5 -left-5 w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center font-headline-sm text-headline-sm text-on-surface shadow-xl border border-border-glass group-hover:bg-primary-container group-hover:text-white group-hover:border-primary-container transition-colors duration-300 transform -rotate-3 group-hover:rotate-0">2</div>
-      <span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform duration-300">upload_file</span>
-      <h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Upload Resumes</h3>
-      <p class="font-body-md text-body-md text-on-surface-variant">Drop PDF resumes directly into your browser. Our extension reads and extracts text locally.</p>
-    </div>
-    <!-- Step 3 -->
-    <div class="relative p-8 rounded-2xl bg-surface/50 backdrop-blur-xl border border-border-glass hover:bg-surface-container hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(79,70,229,0.3)] hover:border-primary/40 transition-all duration-300 group mt-4 lg:mt-0">
-      <div class="absolute -top-5 -left-5 w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center font-headline-sm text-headline-sm text-on-surface shadow-xl border border-border-glass group-hover:bg-primary-container group-hover:text-white group-hover:border-primary-container transition-colors duration-300 transform -rotate-3 group-hover:rotate-0">3</div>
-      <span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform duration-300">smart_toy</span>
-      <h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">AI Processing</h3>
-      <p class="font-body-md text-body-md text-on-surface-variant">The AI analyzes the extracted text to identify and structure the candidate's core data attributes.</p>
-    </div>
-    <!-- Step 4 -->
-    <div class="relative p-8 rounded-2xl bg-surface/50 backdrop-blur-xl border border-border-glass hover:bg-surface-container hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(79,70,229,0.3)] hover:border-primary/40 transition-all duration-300 group mt-4 lg:mt-0">
-      <div class="absolute -top-5 -left-5 w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center font-headline-sm text-headline-sm text-on-surface shadow-xl border border-border-glass group-hover:bg-primary-container group-hover:text-white group-hover:border-primary-container transition-colors duration-300 transform -rotate-3 group-hover:rotate-0">4</div>
-      <span class="material-symbols-outlined text-4xl text-primary mb-6 block transition-transform duration-300">assignment_turned_in</span>
-      <h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Auto-Fill Forms</h3>
-      <p class="font-body-md text-body-md text-on-surface-variant">Seamlessly map the structured data directly into your ATS or web forms with a single click.</p>
+    <div class="lane lane-ai">
+      <p class="lane-tag mono"><T en="Pass 2 · one AI request" id="Tahap 2 · satu permintaan AI" /></p>
+      <h3><T en="Everything else" id="Sisanya" /></h3>
+      <p><T en="Sent together to your provider, answered in the language of the form. If the answer isn't in your profile and can't be worked out, the field is skipped." id="Dikirim sekaligus ke penyedia AI-mu, dijawab sesuai bahasa formulirnya. Kalau jawabannya tidak ada di profil dan tidak bisa disimpulkan, kolomnya dilewati." /></p>
+      <ul class="chips mono">
+        <li><T en="essay questions" id="pertanyaan esai" /></li><li>dropdown</li><li><T en="radio and checkbox" id="pilihan ganda" /></li>
+        <li><T en="skill tags" id="tag keahlian" /></li><li>Google Forms</li>
+      </ul>
     </div>
   </div>
 </section>

@@ -1,0 +1,5 @@
+---
+// Renders both languages; CSS shows the one picked on <html data-lang>.
+const { en, id } = Astro.props;
+---
+<span class="l-en">{en}</span><span class="l-id" lang="id">{id}</span>

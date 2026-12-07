@@ -1,0 +1,149 @@
+---
+// A scripted illustration of one fill: profile matches first, then AI answers.
+import T from './T.astro';
+
+const fields = [
+  { key: 'full_name', en: 'Full name', id: 'Nama lengkap', value: 'Ayu Pratama', source: 'profile' },
+  { key: 'email', en: 'Email', id: 'Email', value: 'ayu@example.com', source: 'profile' },
+  { key: 'city', en: 'City', id: 'Kota', value: 'Bandung', source: 'profile' },
+  { key: 'linkedin', en: 'LinkedIn', id: 'LinkedIn', value: 'linkedin.com/in/ayupratama', source: 'profile' },
+  { key: 'notice', en: 'Notice period', id: 'Bisa mulai kapan', value: '1 month', valueId: '1 bulan', source: 'ai' },
+  {
+    key: 'why',
+    en: 'Why do you want this role?',
+    id: 'Kenapa tertarik dengan posisi ini?',
+    value: 'I have spent three years building data tools, and this role lets me do that for a product people use every day.',
+    valueId: 'Tiga tahun terakhir saya membangun alat data, dan posisi ini memberi kesempatan melakukannya untuk produk yang dipakai setiap hari.',
+    source: 'ai',
+  },
+];
+---
+<figure class="demo" id="fillDemo">
+  <div class="sheet">
+    <div class="sheet-bar mono">careers.example.com/apply</div>
+    <div class="sheet-body">
+      <p class="sheet-title">Product Analyst</p>
+      {fields.map((f) => (
+        <div class:list={['sheet-field', { wide: f.key === 'why' || f.key === 'linkedin' }]}>
+          <span class="sheet-label"><T en={f.en} id={f.id} /></span>
+          <span class="sheet-input" data-input data-value={f.value} data-value-id={f.valueId ?? f.value} data-source={f.source}></span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="logo-tile small"><img src="/assets/jobform-icon1.png" alt="" width="14" height="14" /></span>
+      <strong>JobForm Copilot</strong>
+    </div>
+    <div class="panel-count">
+      <span class="mono" data-count>6</span>
+      <span>
+        <span data-when="ready"><T en="fields found" id="kolom ditemukan" /></span>
+        <span data-when="done" hidden><T en="of 6 filled" id="dari 6 terisi" /></span>
+      </span>
+    </div>
+    <div class="meter" aria-hidden="true">{fields.map(() => <i data-seg />)}</div>
+    <ul class="panel-list mono">
+      {fields.map((f) => (
+        <li>
+          <span>{f.key}</span>
+          <span data-tag data-source={f.source}>{f.source === 'ai' ? 'AI' : 'profile'}</span>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="btn btn-accent" data-run>
+      <span data-when="ready"><T en="Fill 6 fields" id="Isi 6 kolom" /></span>
+      <span data-when="done" hidden><T en="Replay" id="Ulangi" /></span>
+    </button>
+  </div>
+
+  <figcaption><T en="Illustration with sample data. Press the button." id="Ilustrasi dengan data contoh. Coba tekan tombolnya." /></figcaption>
+</figure>
+
+<script>
+  const demo = document.getElementById('fillDemo')!;
+  const inputs = [...demo.querySelectorAll<HTMLElement>('[data-input]')];
+  const segments = [...demo.querySelectorAll<HTMLElement>('[data-seg]')];
+  const tags = [...demo.querySelectorAll<HTMLElement>('[data-tag]')];
+  const count = demo.querySelector<HTMLElement>('[data-count]')!;
+  const button = demo.querySelector<HTMLButtonElement>('[data-run]')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let run = 0; // bumps to cancel a run in progress
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+  const valueOf = (el: HTMLElement) =>
+    document.documentElement.dataset.lang === 'id' ? el.dataset.valueId! : el.dataset.value!;
+
+  function phase(name: 'ready' | 'done') {
+    demo.querySelectorAll<HTMLElement>('[data-when]').forEach((el) => (el.hidden = el.dataset.when !== name));
+  }
+
+  function reset() {
+    run++;
+    inputs.forEach((el) => { el.textContent = ''; el.classList.remove('filled'); });
+    segments.forEach((el) => (el.className = ''));
+    tags.forEach((el) => {
+      el.textContent = el.dataset.source === 'ai' ? 'AI' : 'profile';
+      el.className = '';
+    });
+    count.textContent = String(inputs.length);
+    button.disabled = false;
+    phase('ready');
+  }
+
+  function finish(i: number) {
+    segments[i].className = 'on';
+    tags[i].textContent = '✓';
+    tags[i].className = 'ok';
+    count.textContent = String(segments.filter((s) => s.className === 'on').length);
+  }
+
+  async function play() {
+    reset();
+    const current = run;
+    button.disabled = true;
+    count.textContent = '0';
+    phase('done');
+
+    for (let i = 0; i < inputs.length; i++) {
+      if (inputs[i].dataset.source !== 'profile') continue;
+      await wait(130);
+      if (current !== run) return;
+      inputs[i].textContent = valueOf(inputs[i]);
+      inputs[i].classList.add('filled');
+      finish(i);
+    }
+
+    const ai = inputs.map((el, i) => ({ el, i })).filter(({ el }) => el.dataset.source === 'ai');
+    ai.forEach(({ i }) => { segments[i].className = 'busy'; tags[i].textContent = '…'; });
+    await wait(900);
+
+    for (const { el, i } of ai) {
+      const text = valueOf(el);
+      el.classList.add('filled');
+      for (let c = 3; c < text.length + 3; c += 3) {
+        if (current !== run) return;
+        el.textContent = text.slice(0, c);
+        await wait(14);
+      }
+      finish(i);
+    }
+    button.disabled = false;
+  }
+
+  button.addEventListener('click', play);
+  document.addEventListener('langchange', reset);
+
+  // Play once when the demo first comes into view.
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setTimeout(play, 700);
+    },
+    { threshold: 0.4 },
+  );
+  observer.observe(demo);
+</script>

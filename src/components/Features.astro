@@ -1,54 +1,46 @@
 ---
+import T from './T.astro';
 ---
-<section class="w-full bg-surface-container-low/50 py-section border-y border-border-glass">
-  <div class="max-w-container-max mx-auto px-gutter">
-    <div class="text-center mb-16">
-      <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Why JobForm Copilot?</h2>
-      <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
-        Built for modern recruiters who demand power, precision, and privacy.
-      </p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Feature 1 -->
-      <div class="p-6 rounded-xl bg-surface/60 backdrop-blur-md border border-border-glass flex gap-4">
-        <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 border border-white/5">
-          <span class="material-symbols-outlined text-primary">description</span>
-        </div>
-        <div>
-          <h4 class="font-label-lg text-label-lg text-on-surface mb-2">PDF to AI Profile</h4>
-          <p class="font-body-sm text-body-sm text-on-surface-variant">Convert static PDF documents into dynamic, queryable candidate profiles in seconds.</p>
+<section class="section wrap" id="features">
+  <h2><T en="You stay in charge of every answer." id="Setiap jawaban tetap kamu yang pegang." /></h2>
+
+  <div class="features">
+    <article class="feature span-7">
+      <h3><T en="Choose what gets filled" id="Pilih yang mau diisi" /></h3>
+      <p><T en="Open the popup and every field on the page is listed. Untick any of them, and add a line of context when this application needs a different angle." id="Buka popup dan semua kolom di halaman langsung terdaftar. Hilangkan centang yang tidak perlu, dan tambahkan konteks kalau lamaran ini butuh sudut berbeda." /></p>
+      <div class="mock mono" aria-hidden="true">
+        <div><span class="box on"></span>full_name<em>profile</em></div>
+        <div><span class="box on"></span>cover_letter<em class="accent">AI</em></div>
+        <div class="off"><span class="box"></span>expected_salary<em>—</em></div>
+        <div class="mock-input"><T en="“applying as a team lead”" id="“melamar sebagai team lead”" /></div>
+      </div>
+    </article>
+
+    <article class="feature span-5">
+      <h3><T en="Or just one field" id="Atau satu kolom saja" /></h3>
+      <p><T en="Click into any input and a small square appears. Hover it to fill only that box." id="Klik kolom mana saja dan muncul kotak kecil. Arahkan kursor untuk mengisi kolom itu saja." /></p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-field"><i></i></div>
+        <div class="mock-pill">
+          <span><T en="Extra context…" id="Konteks tambahan…" /></span><b><T en="Fill" id="Isi" /></b>
         </div>
       </div>
-      <!-- Feature 2 -->
-      <div class="p-6 rounded-xl bg-surface/60 backdrop-blur-md border border-border-glass flex gap-4">
-        <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 border border-white/5">
-          <span class="material-symbols-outlined text-primary">vpn_key</span>
-        </div>
-        <div>
-          <h4 class="font-label-lg text-label-lg text-on-surface mb-2">Bring Your Own Key (BYOK)</h4>
-          <p class="font-body-sm text-body-sm text-on-surface-variant">Use your own OpenAI or Anthropic API keys. Pay only for what you use, directly to the provider.</p>
-        </div>
+    </article>
+
+    <article class="feature span-5">
+      <h3><T en="Backup providers" id="Penyedia cadangan" /></h3>
+      <p><T en="Add more than one key. If your main provider hits a limit or fails, the next one takes over." id="Isi lebih dari satu key. Kalau penyedia utama kena limit atau gagal, yang berikutnya mengambil alih." /></p>
+      <div class="mock chain mono" aria-hidden="true">
+        <span class="main">Groq</span><span>Gemini</span><span>OpenAI</span>
       </div>
-      <!-- Feature 3 -->
-      <div class="p-6 rounded-xl bg-surface/60 backdrop-blur-md border border-border-glass flex gap-4">
-        <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 border border-white/5">
-          <span class="material-symbols-outlined text-primary">shield_lock</span>
-        </div>
-        <div>
-          <h4 class="font-label-lg text-label-lg text-on-surface mb-2">100% Local &amp; Private</h4>
-          <p class="font-body-sm text-body-sm text-on-surface-variant">Your data never leaves your browser except to hit your configured AI provider. We store nothing.</p>
-        </div>
+    </article>
+
+    <article class="feature span-7">
+      <h3><T en="Stays out of the way" id="Tidak mengganggu" /></h3>
+      <p><T en="Shopping, video, and social sites are blocked by default so the button never shows up there. Edit the list however you like." id="Situs belanja, video, dan media sosial diblokir sejak awal supaya tombolnya tidak muncul di sana. Daftarnya bisa kamu ubah sesukamu." /></p>
+      <div class="mock domains mono" aria-hidden="true">
+        <span>youtube.com</span><span>tokopedia.com</span><span>instagram.com</span><span>netflix.com</span><span>canva.com</span><span>shopee.co.id</span>
       </div>
-      <!-- Feature 4 -->
-      <div class="p-6 rounded-xl bg-surface/60 backdrop-blur-md border border-border-glass flex gap-4">
-        <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 border border-white/5">
-          <span class="material-symbols-outlined text-primary">psychology</span>
-        </div>
-        <div>
-          <h4 class="font-label-lg text-label-lg text-on-surface mb-2">Smart Context</h4>
-          <p class="font-body-sm text-body-sm text-on-surface-variant">The AI understands the context of the forms you are filling, ensuring accurate data placement.</p>
-        </div>
-      </div>
-    </div>
+    </article>
   </div>
 </section>

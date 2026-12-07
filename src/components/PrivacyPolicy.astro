@@ -1,104 +1,80 @@
 ---
-const effectiveDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+import T from './T.astro';
 ---
-<div class="w-full max-w-6xl mx-auto px-gutter py-section" id="privacy-policy">
-  <div class="bg-surface-container-low/50 border border-border-glass rounded-3xl p-8 md:p-14 shadow-2xl relative overflow-hidden">
-    <!-- Decorative glow -->
-    <div class="absolute top-0 right-0 w-125 h-125 bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-    
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 pb-8 border-b border-border-glass relative z-10">
-      <div class="flex items-center gap-5">
-        <div class="w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center border border-primary/20 shadow-inner">
-          <span class="material-symbols-outlined text-primary text-3xl">privacy_tip</span>
-        </div>
-        <div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-1">Privacy Policy</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant">Your privacy is our absolute priority.</p>
-        </div>
-      </div>
-      <div class="bg-surface/50 px-4 py-2 rounded-lg border border-border-glass text-sm text-primary/80 self-start md:self-auto font-medium">
-        Effective Date: {effectiveDate}
-      </div>
-    </div>
+<section class="section wrap policy" id="privacy-policy">
+  <header>
+    <h2><T en="Privacy policy" id="Kebijakan privasi" /></h2>
+    <p class="mono"><T en="Effective December 7, 2026" id="Berlaku 7 Desember 2026" /></p>
+  </header>
 
-    <div class="space-y-12 relative z-10">
-      
-      <p class="text-lg text-on-surface-variant leading-relaxed">
-        Welcome to JobForm Copilot ("we," "our," or "us"). This policy explains how we keep your information completely safe and strictly on your device. We intentionally have no servers, meaning we do not collect, store, or transmit your personal data.
-      </p>
+  <div class="policy-body">
+    <p>
+      <T
+        en="This policy covers the JobForm Copilot extension. We run no server for it, so we do not collect, store, or receive your personal data."
+        id="Kebijakan ini berlaku untuk ekstensi JobForm Copilot. Kami tidak menjalankan server untuknya, jadi kami tidak mengumpulkan, menyimpan, atau menerima data pribadimu."
+      />
+    </p>
 
-      <!-- Section 1 -->
-      <div class="bg-surface/30 p-6 md:p-8 rounded-2xl border border-border-glass hover:bg-surface/50 transition-colors">
-        <h3 class="flex items-center gap-3 font-headline-sm text-headline-sm text-on-surface mb-6">
-          <span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-sm font-bold border border-border-glass text-primary shadow-sm">1</span>
-          Information We (Don't) Collect
-        </h3>
-        <p class="text-on-surface-variant mb-6 leading-relaxed">
-          JobForm Copilot is engineered from the ground up to operate <strong>100% locally</strong> on your device.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="flex gap-4">
-            <span class="material-symbols-outlined text-primary/70 text-2xl mt-1">key</span>
-            <div>
-              <strong class="block text-on-surface mb-1">API Keys</strong>
-              <span class="text-sm text-on-surface-variant leading-relaxed">Securely encrypted and stored entirely within your browser's local storage. They are never sent to us.</span>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <span class="material-symbols-outlined text-primary/70 text-2xl mt-1">description</span>
-            <div>
-              <strong class="block text-on-surface mb-1">PDF Resumes</strong>
-              <span class="text-sm text-on-surface-variant leading-relaxed">Documents are processed locally. Text is sent directly to your AI provider. We cannot see or log these files.</span>
-            </div>
-          </div>
-          <div class="flex gap-4 md:col-span-2">
-            <span class="material-symbols-outlined text-primary/70 text-2xl mt-1">input</span>
-            <div>
-              <strong class="block text-on-surface mb-1">Form Data</strong>
-              <span class="text-sm text-on-surface-variant leading-relaxed">Autofill actions happen strictly on the client-side. We do not track the websites you visit or the information you fill in.</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <h3><T en="1. What is stored on your device" id="1. Yang disimpan di perangkatmu" /></h3>
+    <ul>
+      <li>
+        <T
+          en="Your profile (including anything you enter such as ID number, addresses, and expected salary), your blocked sites, and your language choice, in the browser's local storage."
+          id="Profilmu (termasuk isian seperti NIK, alamat, dan gaji yang diharapkan), daftar situs diblokir, dan pilihan bahasa, di penyimpanan lokal browser."
+        />
+      </li>
+      <li>
+        <T
+          en="Your API keys, in the same local storage. They are obfuscated, which is not the same as strong encryption. They are never sent to us."
+          id="API key-mu, di penyimpanan lokal yang sama. Key disamarkan (obfuscation), yang tidak sama dengan enkripsi kuat. Key tidak pernah dikirim ke kami."
+        />
+      </li>
+    </ul>
 
-      <!-- Section 2 -->
-      <div class="bg-surface/30 p-6 md:p-8 rounded-2xl border border-border-glass hover:bg-surface/50 transition-colors">
-        <h3 class="flex items-center gap-3 font-headline-sm text-headline-sm text-on-surface mb-4">
-          <span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-sm font-bold border border-border-glass text-primary shadow-sm">2</span>
-          Third-Party Services
-        </h3>
-        <p class="text-on-surface-variant leading-relaxed">
-          Our extension acts as a secure bridge between your browser and your chosen AI provider (e.g., OpenAI or Anthropic). When you process a resume, the data is sent directly to that provider. We strongly recommend reviewing the privacy policies of the AI provider you choose to use.
-        </p>
-      </div>
+    <h3><T en="2. What is sent to your AI provider" id="2. Yang dikirim ke penyedia AI" /></h3>
+    <p>
+      <T
+        en="When you use an AI feature, your browser sends data directly to the provider you configured (for example Gemini, Groq, OpenAI, Claude, OpenRouter, or your own server):"
+        id="Saat kamu memakai fitur AI, browser mengirim data langsung ke penyedia yang kamu atur (misalnya Gemini, Groq, OpenAI, Claude, OpenRouter, atau server sendiri):"
+      />
+    </p>
+    <ul>
+      <li><T en="Importing a CV: the text extracted from your CV." id="Impor CV: teks yang diambil dari CV." /></li>
+      <li>
+        <T
+          en="Filling a form: your saved profile, plus the labels, options, and nearby text of the fields being filled."
+          id="Mengisi formulir: profil tersimpan, beserta label, pilihan, dan teks di sekitar kolom yang diisi."
+        />
+      </li>
+    </ul>
+    <p>
+      <T
+        en="If your main provider fails, the same data may be sent to another provider you have configured. Each provider has its own privacy policy, which we recommend reading."
+        id="Kalau penyedia utama gagal, data yang sama bisa dikirim ke penyedia lain yang sudah kamu atur. Tiap penyedia punya kebijakan privasi sendiri, dan kami sarankan membacanya."
+      />
+    </p>
 
-      <!-- Section 3 & 4 (Grid) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="bg-surface/30 p-6 md:p-8 rounded-2xl border border-border-glass hover:bg-surface/50 transition-colors">
-          <h3 class="flex items-center gap-3 font-headline-sm text-headline-sm text-on-surface mb-4">
-            <span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-sm font-bold border border-border-glass text-primary shadow-sm">3</span>
-            Data Security
-          </h3>
-          <p class="text-on-surface-variant text-sm leading-relaxed">
-            By eliminating centralized servers, we eliminate the risk of a central data breach. Your data's security relies entirely on your device's security and your browser's built-in encryption mechanisms.
-          </p>
-        </div>
-        
-        <div class="bg-surface/30 p-6 md:p-8 rounded-2xl border border-border-glass hover:bg-surface/50 transition-colors">
-          <h3 class="flex items-center gap-3 font-headline-sm text-headline-sm text-on-surface mb-4">
-            <span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-sm font-bold border border-border-glass text-primary shadow-sm">4</span>
-            Contact Us
-          </h3>
-          <p class="text-on-surface-variant text-sm leading-relaxed mb-4">
-            Have questions about our privacy practices? We'd love to hear from you.
-          </p>
-          <a href="https://tally.so/r/Bz9QR1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-primary hover:text-primary-fixed transition-colors font-medium bg-primary/10 px-4 py-2 rounded-lg">
-            <span class="material-symbols-outlined text-sm">mail</span>
-            Send us a message
-          </a>
-        </div>
-      </div>
+    <h3><T en="3. What we do not do" id="3. Yang tidak kami lakukan" /></h3>
+    <p>
+      <T
+        en="We do not track the sites you visit, record what you fill in, sell data, or use analytics inside the extension."
+        id="Kami tidak melacak situs yang kamu kunjungi, tidak mencatat isianmu, tidak menjual data, dan tidak memakai analitik di dalam ekstensi."
+      />
+    </p>
 
-    </div>
+    <h3><T en="4. Security and deletion" id="4. Keamanan dan penghapusan" /></h3>
+    <p>
+      <T
+        en="Your data is as safe as your device and browser profile. Removing the extension deletes what it stored."
+        id="Datamu seaman perangkat dan profil browsermu. Menghapus ekstensi akan menghapus data yang disimpannya."
+      />
+    </p>
+
+    <h3><T en="5. Contact" id="5. Kontak" /></h3>
+    <p>
+      <a href="https://tally.so/r/Bz9QR1" target="_blank" rel="noopener noreferrer">
+        <T en="Send us a message" id="Kirim pesan ke kami" />
+      </a>
+    </p>
   </div>
-</div>
+</section>

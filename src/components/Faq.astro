@@ -1,0 +1,41 @@
+---
+import T from './T.astro';
+import InstallButton from './InstallButton.astro';
+
+const faqs = [
+  {
+    en: ['Is it free?', 'The extension is free. You use your own AI key, so any AI cost is between you and the provider. Some providers have a free tier.'],
+    id: ['Apakah gratis?', 'Ekstensinya gratis. Kamu pakai API key sendiri, jadi biaya AI (kalau ada) urusanmu dengan penyedianya. Sebagian punya kuota gratis.'],
+  },
+  {
+    en: ['Does it submit the application for me?', 'No. It fills fields and stops there. You read the answers and press submit yourself.'],
+    id: ['Apakah lamarannya dikirim otomatis?', 'Tidak. Ekstensi hanya mengisi kolom. Kamu yang membaca jawabannya dan menekan kirim.'],
+  },
+  {
+    en: ['Where does my data go?', 'Your profile stays in your browser. When AI is needed, the profile and the form questions go straight to the provider you chose.'],
+    id: ['Data saya dikirim ke mana?', 'Profilmu tetap di browser. Saat AI dibutuhkan, profil dan pertanyaan formulir dikirim langsung ke penyedia yang kamu pilih.'],
+  },
+  {
+    en: ['Which sites does it work on?', 'Most forms built with ordinary inputs, plus Google Forms. Unusual custom widgets may be skipped, so check the result.'],
+    id: ['Bisa dipakai di situs apa?', 'Kebanyakan formulir dengan kolom biasa, juga Google Forms. Widget khusus yang tidak lazim bisa terlewat, jadi tetap cek hasilnya.'],
+  },
+];
+---
+<section class="section wrap faq" id="faq">
+  <h2><T en="Before you install" id="Sebelum memasang" /></h2>
+  <div>
+    {faqs.map((f) => (
+      <details>
+        <summary><T en={f.en[0]} id={f.id[0]} /></summary>
+        <p><T en={f.en[1]} id={f.id[1]} /></p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <h2><T en="Your next application is waiting." id="Lamaran berikutnya sudah menunggu." /></h2>
+    <InstallButton />
+  </div>
+</section>

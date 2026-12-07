@@ -1,21 +1,18 @@
 ---
-const currentYear = new Date().getFullYear();
+import T from './T.astro';
+const year = new Date().getFullYear();
 ---
-<footer class="w-full bg-surface-container-low border-t border-border-glass py-12 mt-20">
-  <div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-6">
-    <div class="flex items-center gap-3">
-      <img alt="JobForm Copilot Logo" class="w-8 h-8 opacity-80" src="/assets/jobform-icon1.png" />
-      <span class="font-headline-sm text-headline-sm font-bold text-on-surface">JobForm Copilot</span>
-    </div>
-    
-    <div class="flex gap-6 font-body-sm text-body-sm">
-      <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#how-it-works">How It Works</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#privacy-policy">Privacy Policy</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="mailto:support@jobformcopilot.com">Contact Support</a>
-    </div>
-    
-    <div class="font-body-sm text-body-sm text-on-surface-variant/70">
-      &copy; {currentYear} JobForm Copilot. All rights reserved.
-    </div>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand">
+      <span class="logo-tile small"><img src="/assets/jobform-icon1.png" alt="" width="14" height="14" /></span>
+      JobForm Copilot
+    </span>
+    <nav>
+      <a href="#privacy-policy"><T en="Privacy" id="Privasi" /></a>
+      <a href="https://tally.so/r/Bz9QR1" target="_blank" rel="noopener"><T en="Report a bug" id="Lapor bug" /></a>
+      <a href="https://sociabuzz.com/syannnn/support" target="_blank" rel="noopener"><T en="Support the maker" id="Dukung pembuatnya" /></a>
+    </nav>
+    <span class="muted">&copy; {year}</span>
   </div>
 </footer>
