@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  Source of public/og.png (1200x630). Re-render from the repo root (PowerShell):
+  & "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 "--screenshot=$PWD\public\og.png" "file:///$PWD/og/og.html"
+-->
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #0a0c10;
+    color: #e9edf3;
+    font-family: "Geist", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "Geist Mono", "Cascadia Mono", monospace; }
+  .copy { position: absolute; inset: 64px auto 60px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; }
+  .tile { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #fff; }
+  h1 { font-size: 82px; font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; }
+  p { margin-top: 24px; color: #98a2b3; font-size: 27px; line-height: 1.45; }
+  .pill { align-self: flex-start; padding: 15px 24px; border-radius: 10px; background: #45c1f0; color: #03202e; font-size: 22px; font-weight: 600; }
+
+  .sheet { position: absolute; top: 76px; left: 692px; width: 436px; padding: 26px 28px 30px; border-radius: 18px; background: #f7f8fa; color: #1a2230; }
+  .url { color: #7b8494; font-size: 15px; }
+  h2 { margin: 14px 0 6px; font-size: 25px; font-weight: 600; }
+  .label { display: flex; justify-content: space-between; margin: 16px 0 6px; color: #566073; font-size: 15px; font-weight: 500; }
+  .label b { color: #0b7fb0; font-size: 13px; font-weight: 500; }
+  .input { padding: 11px 14px; border: 2px solid #45c1f0; border-radius: 9px; background: #fff; font-size: 18px; line-height: 1.4; }
+  .done { position: absolute; top: 540px; left: 860px; display: flex; align-items: center; gap: 12px; padding: 16px 22px; border: 1px solid #333c4a; border-radius: 12px; background: #171c24; font-size: 20px; font-weight: 500; }
+  .done i { width: 12px; height: 12px; border-radius: 50%; background: #5fd69a; }
+</style>
+
+<div class="copy">
+  <div class="brand"><span class="tile"><img src="../public/assets/jobform-icon1.png" alt="" width="36" height="36" /></span>JobForm Copilot</div>
+  <div>
+    <h1>Stop retyping<br />your CV.</h1>
+    <p>Fills job application forms<br />from your profile, with AI.</p>
+  </div>
+  <div class="pill">Free Chrome extension</div>
+</div>
+
+<div class="sheet">
+  <div class="url mono">careers.example.com/apply</div>
+  <h2>Product Analyst</h2>
+  <div class="label">Full name <b class="mono">profile</b></div>
+  <div class="input">Ayu Pratama</div>
+  <div class="label">Email <b class="mono">profile</b></div>
+  <div class="input">ayu@example.com</div>
+  <div class="label">Why do you want this role? <b class="mono">AI</b></div>
+  <div class="input">I have spent three years building data tools, and this role lets me do that for a product people use every day.</div>
+</div>
+<div class="done"><i></i>3 of 3 fields filled</div>
